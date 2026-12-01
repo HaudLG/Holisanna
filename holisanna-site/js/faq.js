@@ -43,7 +43,7 @@
       {
         "id": "p1",
         "q": "Combien coûte le référencement ?",
-        "a": "Un abonnement, sans commission sur vos séances. Fil Continu : 9,99 € par mois avec engagement de 12 mois, ou 109,89 € en une fois pour l’année (un mois offert). Fil Libre : 11,99 € par mois, sans engagement. Le premier mois est gratuit ; le prélèvement a lieu à la fin de l’essai, puis à la même date chaque mois. Factures disponibles dans votre espace."
+        "a": "Un abonnement, sans commission sur vos séances. Fil Continu : 9,99 € par mois avec engagement de 12 mois, ou 109,89 € en une fois pour l’année (un mois offert). Fil Libre : 11,99 € par mois, sans engagement. Le premier mois est gratuit (trois mois pour toute fiche publiée en janvier 2027) ; le prélèvement a lieu à la fin de l’essai, puis à la même date chaque mois. Factures disponibles dans votre espace."
       },
       {
         "id": "p2",
@@ -52,8 +52,8 @@
       },
       {
         "id": "p1a",
-        "q": "Comment fonctionne le mois d’essai gratuit ?",
-        "a": "Il démarre à la première publication de votre fiche, pas à l’inscription. Rien n’est prélevé pendant ce mois. Vous choisissez votre formule et ajoutez votre carte depuis « Abonnement & factures » ; le premier prélèvement n’a lieu qu’à la fin de l’essai. Sans formule active à cette date, votre fiche est mise hors ligne."
+        "q": "Comment fonctionne l’essai gratuit ?",
+        "a": "Il démarre à la première publication de votre fiche, pas à l’inscription. Il dure un mois, et trois mois pour toute fiche publiée en janvier 2027. Rien n’est prélevé pendant l’essai. Vous choisissez votre formule et ajoutez votre carte depuis « Abonnement & factures » ; le premier prélèvement n’a lieu qu’à la fin de l’essai. Sans formule active à cette date, votre fiche est mise hors ligne."
       },
       {
         "id": "p1b",

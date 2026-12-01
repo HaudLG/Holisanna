@@ -299,9 +299,9 @@
     if (!db.ready) return pending('votre abonnement');
     if (!a) return '<div class="empty-note">Impossible de charger votre abonnement pour le moment. Rechargez la page dans un instant.</div>';
     var left = a.essai_fin ? Math.max(0, Math.ceil((new Date(a.essai_fin) - Date.now()) / 86400000)) : 0, t, c;
-    if (a.statut === 'avant_essai') { t = 'Votre mois d’essai gratuit démarrera à la publication de votre fiche.'; c = 'var(--slate-md)'; }
-    else if (a.statut === 'essai') { t = 'Mois d’essai gratuit en cours, jusqu’au ' + dateFr(a.essai_fin) + ' (' + left + ' jour' + (left > 1 ? 's' : '') + ' restant' + (left > 1 ? 's' : '') + ').' + (a.stripe_subscription_id ? (a.annule_fin_periode ? ' Votre abonnement est résilié : aucun prélèvement n’aura lieu et votre fiche sera mise hors ligne à la fin de l’essai. Vous pouvez le reprendre avec « Gérer mon abonnement ».' : ' Votre formule est enregistrée : le premier prélèvement aura lieu à la fin de l’essai.') : ' Aucun prélèvement.'); c = 'var(--olive)'; }
-    else if (a.statut === 'expire') { t = 'Votre mois d’essai est terminé : votre fiche est hors ligne. Elle sera remise en ligne dès l’activation de votre formule.'; c = 'var(--rose)'; }
+    if (a.statut === 'avant_essai') { t = 'Votre essai gratuit démarrera à la publication de votre fiche.'; c = 'var(--slate-md)'; }
+    else if (a.statut === 'essai') { t = 'Essai gratuit en cours, jusqu’au ' + dateFr(a.essai_fin) + ' (' + left + ' jour' + (left > 1 ? 's' : '') + ' restant' + (left > 1 ? 's' : '') + ').' + (a.stripe_subscription_id ? (a.annule_fin_periode ? ' Votre abonnement est résilié : aucun prélèvement n’aura lieu et votre fiche sera mise hors ligne à la fin de l’essai. Vous pouvez le reprendre avec « Gérer mon abonnement ».' : ' Votre formule est enregistrée : le premier prélèvement aura lieu à la fin de l’essai.') : ' Aucun prélèvement.'); c = 'var(--olive)'; }
+    else if (a.statut === 'expire') { t = 'Votre essai gratuit est terminé : votre fiche est hors ligne. Elle sera remise en ligne dès l’activation de votre formule.'; c = 'var(--rose)'; }
     else if (a.statut === 'impaye') { t = 'Le dernier prélèvement a échoué. Mettez à jour votre carte avec « Gérer mon abonnement » pour garder votre fiche en ligne.'; c = 'var(--rose)'; }
     else if (a.annule_fin_periode) { t = 'Abonnement résilié : il reste actif jusqu’au ' + (a.periode_fin ? dateFr(a.periode_fin) : 'terme de la période') + ', puis votre fiche sera mise hors ligne.'; c = 'var(--slate-md)'; }
     else { t = 'Abonnement actif' + (a.periode_fin ? ' · prochain prélèvement le ' + dateFr(a.periode_fin) : '') + '.'; c = 'var(--olive)'; }
@@ -323,13 +323,13 @@
     var opts = pick === 'continu' ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0">' + [['mensuel', '9,99 € par mois (12 mois)'], ['annuel', '109,89 € en une fois · 1 mois offert']].map(function (o) {
       return '<button class="chipbtn chipbtn--s' + (bill === o[0] ? ' is-on' : '') + '" type="button" data-act="billing" data-v="' + o[0] + '" aria-pressed="' + (bill === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' : '';
     return opts + '<div style="margin-top:16px"><button class="btn-dark2" type="button" data-act="checkout"' + (!pick || aboBusy ? ' disabled' : '') + '>' + (a.statut === 'expire' ? 'REMETTRE MA FICHE EN LIGNE' : 'ACTIVER MA FORMULE') + '</button>' +
-      (!pick ? '<div class="abo-foot" style="margin-top:8px">Choisissez d’abord une formule ci-dessus.</div>' : a.statut === 'essai' ? '<div class="abo-foot" style="margin-top:8px">Votre carte sera demandée maintenant, mais rien ne sera prélevé avant la fin de votre mois d’essai.</div>' : '') + '</div>';
+      (!pick ? '<div class="abo-foot" style="margin-top:8px">Choisissez d’abord une formule ci-dessus.</div>' : a.statut === 'essai' ? '<div class="abo-foot" style="margin-top:8px">Votre carte sera demandée maintenant, mais rien ne sera prélevé avant la fin de votre essai gratuit.</div>' : '') + '</div>';
   }
   function secAbo(d) {
     var a = db.abo, pick = a && a.formule_choisie;
     var names = { continu: 'Fil Continu', libre: 'Fil Libre' };
     return '<div class="abo-grid"><div class="abo-col"><div class="abo-box"><h2>Abonnement</h2>' +
-      '<p class="abo-box__lead">Aucune commission sur vos séances, réglées directement par l’explorateur. Un mois d’essai gratuit à la première publication de votre fiche.</p>' + aboStatus() +
+      '<p class="abo-box__lead">Aucune commission sur vos séances, réglées directement par l’explorateur. Un essai gratuit à la première publication de votre fiche : un mois, trois mois pour toute fiche publiée en janvier 2027.</p>' + aboStatus() +
       '<div class="stack-10">' + D.PLANS.map(function (pl) {
         var key = pl.name === 'Fil Continu' ? 'continu' : 'libre', on = pick === key;
         return '<button class="plan-row' + (on ? ' is-on' : '') + '" type="button" data-act="plan" data-key="' + key + '" aria-pressed="' + on + '"><div><div class="plan-row__name">' + pl.name + '</div><div class="plan-row__desc">' + pl.hook + ' ' + pl.note + '</div><div class="plan-row__state">' + (on ? 'Formule choisie' : 'Choisir') + '</div></div><div class="plan-row__price">' + pl.price + '<small style="display:block;font-size:11px">' + pl.period + '</small></div></button>';
@@ -490,7 +490,7 @@
   function setStatut(statut, okMsg) {
     var c = HOL.sb();
     return c.from('profils_praticien').update({ statut_publication: statut }).eq('utilisateur_id', db.uid).then(function (r) {
-      if (r.error) { var e = new Error(r.error.message || 'db'); e.pub = /^(Fiche incomplète|Votre mois d.essai)/.test(r.error.message || ''); throw e; }
+      if (r.error) { var e = new Error(r.error.message || 'db'); e.pub = /^(Fiche incomplète|Votre (mois d.essai|essai))/.test(r.error.message || ''); throw e; }
       db.statut = statut; return loadAbo().then(function () { render(); HOL.toast(okMsg); });
     });
   }
@@ -749,7 +749,7 @@
     plan: function (el) {
       var key = el.dataset.key; if (!db.abo || db.abo.formule_choisie === key) return;
       HOL.sb().rpc('choisir_formule', { p_formule: key }).then(function (r) {
-        if (r.error) throw r.error; db.abo.formule_choisie = key; render(); HOL.toast((key === 'continu' ? 'Fil Continu' : 'Fil Libre') + ' enregistrée. Vous ne serez prélevée qu’à la fin du mois d’essai.');
+        if (r.error) throw r.error; db.abo.formule_choisie = key; render(); HOL.toast((key === 'continu' ? 'Fil Continu' : 'Fil Libre') + ' enregistrée. Vous ne serez prélevée qu’à la fin de l’essai gratuit.');
       }).catch(function () { HOL.toast('Enregistrement impossible pour le moment.'); });
     },
     billing: function (el) { aboBilling = el.dataset.v; render(); },
