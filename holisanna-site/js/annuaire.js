@@ -61,7 +61,7 @@
       place: row.ville || '', ville: row.ville || '', cp: row.code_postal || '', adresse: row.adresse || '',
       price: prix.length ? Math.min.apply(null, prix) : null,
       duration: first ? first.duree_minutes + ' min · ' + MODE_LONG[first.mode] : '',
-      rating: avis.length ? Math.round(avis.reduce(function (t, a) { return t + a.note; }, 0) / avis.length * 10) / 10 : null, reviews: avis.length, founder: false,
+      rating: avis.length ? Math.round(avis.reduce(function (t, a) { return t + a.note; }, 0) / avis.length * 10) / 10 : null, reviews: avis.length, founder: row.fondateur === true,
       reviewList: avis.map(function (a) { return { stars: '★★★★★'.slice(0, a.note) + '☆☆☆☆☆'.slice(0, 5 - a.note), text: a.commentaire, author: a.auteur_nom + (a.discipline_nom ? ' · ' + a.discipline_nom : ''), reponse: a.reponse || '' }; }),
       format: modes.length === 1 && modes[0] === 'visio' ? 'visio' : 'cabinet',
       teaser: text.length > 150 ? text.slice(0, 147).replace(/\s+\S*$/, '') + '…' : text,
@@ -80,7 +80,7 @@
     return r;
   }
 
-  var COLS = 'utilisateur_id,slug,nom_affiche,discipline_principale_id,disciplines_complementaires,presentation,parcours,adresse,ville,code_postal,langues,modes_seance,site_web,instagram,statut_publication,photos,conditions_annulation';
+  var COLS = 'utilisateur_id,slug,nom_affiche,discipline_principale_id,disciplines_complementaires,presentation,parcours,adresse,ville,code_postal,langues,modes_seance,site_web,instagram,statut_publication,photos,conditions_annulation,fondateur';
 
   function fetchAll(rows) {
     var c = sb(), ids = rows.map(function (r) { return r.utilisateur_id; });
