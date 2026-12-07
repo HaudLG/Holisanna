@@ -1170,3 +1170,5 @@ html { font-variant-numeric: lining-nums; }
   .sec-head--offers { flex-direction: column; align-items: stretch; gap: 12px; }
   .sec-head--offers .add-offer { width: 100%; padding: 14px 20px; }
 }
+
+.sub-box__boost { font-size: 15px; font-weight: 500; color: var(--olive); margin: 0 0 10px; line-height: 1.4; }
