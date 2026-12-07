@@ -82,7 +82,7 @@
       '<span class="check__count">' + (count === '' ? '' : count) + '</span></button>';
   }
   function renderFilters() {
-    $('f-pillars').innerHTML = ['corps', 'esprit', 'ame'].map(function (k) {
+    $('f-pillars').innerHTML = ['corps', 'ame', 'esprit'].map(function (k) {
       return check(P[k].label, s.fPillars.indexOf(k) !== -1, LIST.filter(function (p) { return p.pillar === k; }).length, 'data-pillar="' + k + '"');
     }).join('');
     $('f-dispo').innerHTML = [['today', "Aujourd’hui"], ['week', 'Cette semaine'], ['month', 'Ce mois']].map(function (o) {

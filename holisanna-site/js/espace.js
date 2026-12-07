@@ -246,7 +246,7 @@
     var layers = s.sessions.slice(-9).map(function (x, i) {
       return '<div class="glass__layer" title="' + esc(x.discipline + ' — ' + x.prat) + '" style="background:' + P[x.pillar].color + ';animation-delay:' + (i * 0.09).toFixed(2) + 's"></div>';
     }).join('');
-    var progress = ['corps', 'esprit', 'ame'].map(function (k) {
+    var progress = ['corps', 'ame', 'esprit'].map(function (k) {
       return '<div><div class="progress__head"><span class="progress__label" style="color:' + P[k].color + '">' + P[k].label + '</span><span class="progress__count">' + d.counts[k] + '</span></div>' +
         '<div class="progress__bar"><div style="background:' + P[k].color + ';width:' + Math.round(d.counts[k] / total * 100) + '%"></div></div></div>';
     }).join('');
@@ -255,7 +255,7 @@
         '<div class="compo__body"><div class="compo__name">' + esc(x.discipline) + '</div><div class="compo__meta">' + esc(x.prat) + ' · ' + esc(x.date) + '</div></div>' +
         '<span class="compo__pillar" style="color:' + P[x.pillar].color + '">' + P[x.pillar].label + '</span><span class="compo__price">' + esc(x.price) + '</span></div>';
     }).join('');
-    var missing = ['corps', 'esprit', 'ame'].sort(function (a, b) { return d.counts[a] - d.counts[b]; });
+    var missing = ['corps', 'ame', 'esprit'].sort(function (a, b) { return d.counts[a] - d.counts[b]; });
     var suggs = missing.slice(0, 3).map(function (k) {
       var pool = D.PRATS.filter(function (p) { return p.pillar === k; }), pl = P[k];
       return '<a class="sugg" href="recherche.html?pilier=' + k + '" style="background:' + pl.bg + ';--c:' + pl.color + '">' +
@@ -265,7 +265,7 @@
     }).join('');
     return '<div class="cocktail-grid"><div class="glass-card"><div class="glass"><div class="glass__bowl">' + layers + '</div>' +
       '<div class="glass__rim"></div><div class="glass__stem"></div><div class="glass__foot"></div></div>' +
-      '<div><div class="glass-count">' + s.sessions.length + ' couche' + (s.sessions.length > 1 ? 's' : '') + '</div><div class="glass-sub">' + d.counts.corps + ' Corps · ' + d.counts.esprit + ' Esprit · ' + d.counts.ame + ' Âme</div></div>' +
+      '<div><div class="glass-count">' + s.sessions.length + ' couche' + (s.sessions.length > 1 ? 's' : '') + '</div><div class="glass-sub">' + d.counts.corps + ' Corps · ' + d.counts.ame + ' Âme · ' + d.counts.esprit + ' Esprit</div></div>' +
       '<div class="btn-row-c"><button class="btn btn-outline" type="button" data-act="save">Sauvegarder</button><button class="btn btn-primary" type="button" data-act="share">Partager</button></div>' +
       '<div class="progress">' + progress + '</div></div>' +
       '<div class="cocktail-side"><div class="panel2"><div class="panel2__head"><div class="panel2__title">Composition</div><div class="panel2__count">' + s.sessions.length + ' séance' + (s.sessions.length > 1 ? 's' : '') + ' réalisée' + (s.sessions.length > 1 ? 's' : '') + '</div></div>' + rows + '</div>' +
@@ -289,7 +289,7 @@
         '<div class="reco__meta">' + (p.price != null ? 'dès ' + p.price + ' €' : '') + '</div></div><span class="reco__go">→</span></a>';
     }).join('') || '<div class="today-sub" style="margin-top:0">Les praticiens arrivent bientôt.</div>';
     return '<aside class="rside"><div class="rside__block"><div class="rside__title">Mon Cocktail</div>' +
-      '<div class="rside__sub">' + d.counts.corps + ' Corps · ' + d.counts.esprit + ' Esprit · ' + d.counts.ame + ' Âme</div>' +
+      '<div class="rside__sub">' + d.counts.corps + ' Corps · ' + d.counts.ame + ' Âme · ' + d.counts.esprit + ' Esprit</div>' +
       '<div class="glass glass--s"><div class="glass__bowl">' + layers + '</div><div class="glass__rim"></div><div class="glass__stem"></div><div class="glass__foot"></div></div>' +
       '<div class="mini-tags">' + tags + '</div><a class="btn-dark2" href="cocktail.html">Composer mon cocktail →</a></div>' +
       M.asideHtml('espace-notifications.html') +
