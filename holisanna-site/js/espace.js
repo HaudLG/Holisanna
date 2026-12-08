@@ -255,8 +255,7 @@
         '<div class="compo__body"><div class="compo__name">' + esc(x.discipline) + '</div><div class="compo__meta">' + esc(x.prat) + ' · ' + esc(x.date) + '</div></div>' +
         '<span class="compo__pillar" style="color:' + P[x.pillar].color + '">' + P[x.pillar].label + '</span><span class="compo__price">' + esc(x.price) + '</span></div>';
     }).join('');
-    var missing = ['corps', 'ame', 'esprit'].sort(function (a, b) { return d.counts[a] - d.counts[b]; });
-    var suggs = missing.slice(0, 3).map(function (k) {
+    var suggs = ['corps', 'ame', 'esprit'].map(function (k) {
       var pool = D.PRATS.filter(function (p) { return p.pillar === k; }), pl = P[k];
       return '<a class="sugg" href="recherche.html?pilier=' + k + '" style="background:' + pl.bg + ';--c:' + pl.color + '">' +
         '<div class="sugg__pillar" style="color:' + pl.color + '">' + pl.label + '</div>' +
