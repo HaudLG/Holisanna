@@ -67,7 +67,7 @@
   /* ----- Boutons Google / Apple (simulation) ----- */
   function initSocial() {
     document.querySelectorAll('[data-social]').forEach(function (b) {
-      b.addEventListener('click', function () { HOL.toast('Connexion ' + b.dataset.social + ' en cours…'); });
+      b.addEventListener('click', function () { HOL.toast('Connexion ' + b.dataset.social + ' bientôt disponible. En attendant, utilisez votre e-mail.'); });
     });
   }
 
