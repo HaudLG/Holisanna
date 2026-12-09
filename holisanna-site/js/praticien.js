@@ -28,7 +28,7 @@
       pillarLabel: pl.label, color: pl.color, bg: pl.bg, initials: D.initials(r.name), firstName: r.name.split(' ')[0],
       address1: cab ? r.adresse : '', address2: cab ? [r.cp, r.ville].filter(Boolean).join(' ') : r.ville,
       access: cab ? '' : 'Séances à distance ou à domicile : le lieu est précisé après la réservation.',
-      langs: r.langs, socials: socials,
+      langs: r.langs, paiements: r.paiements, socials: socials,
       formatLabel: r.modes.join(' · '), bio: r.bio, parcours: r.parcours,
       tags: [r.discipline].concat(r.comp).concat(r.modes).filter(Boolean), offers: r.offers, reviews: r.reviewList.map(function (a) { return { stars: a.stars, text: esc(a.text) + (a.reponse ? '<br><span style="display:block;margin-top:8px;font-size:13px;opacity:.8"><b>Réponse du praticien :</b> ' + esc(a.reponse) + '</span>' : ''), author: esc(a.author) }; })
     };
@@ -92,7 +92,7 @@
 
       ((p.gallery && p.gallery.length) ? '<section class="panel"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' + p.gallery.map(function (g) { return '<figure style="margin:0"><img src="' + g.url + '" alt="' + esc(g.label + ' — ' + p.name) + '" loading="lazy" style="width:100%;height:200px;object-fit:cover;display:block"><figcaption class="offer__detail" style="margin-top:6px">' + esc(g.label) + '</figcaption></figure>'; }).join('') + '</div></section>' : '') +
       '<section class="panel"><h2 class="panel__title" style="margin-bottom:20px">Informations pratiques</h2><div class="info-grid">' + addr +
-        '<div><div class="label-s">Langues parlées</div><div class="bubbles">' + pr.langs.map(function (l) { return '<span class="bubble bubble--lang">' + esc(l) + '</span>'; }).join('') + '</div></div></div>' + socials + '</section>' +
+        '<div><div class="label-s">Langues parlées</div><div class="bubbles">' + pr.langs.map(function (l) { return '<span class="bubble bubble--lang">' + esc(l) + '</span>'; }).join('') + '</div></div>' + (pr.paiements ? '<div><div class="label-s">Moyens de paiement</div>' + (pr.paiements.length ? '<div class="bubbles">' + pr.paiements.map(function (l) { return '<span class="bubble bubble--lang">' + esc(l) + '</span>'; }).join('') + '</div>' : '<div class="offer__detail">À préciser avec le praticien</div>') + '</div>' : '') + '</div>' + socials + '</section>' +
 
       '<section class="panel"><div class="offers__head"><h2 class="panel__title">Séances &amp; tarifs</h2><div class="offers__note">Règlement le jour de la séance</div></div>' + offersHtml +
         (p.real ? '<div class="offers__cancel"><div class="label-s">Conditions d’annulation</div><p class="bio">' + esc(p.conditions || 'Annulation gratuite jusqu’à 24 heures avant la séance. Au-delà, rapprochez-vous directement du praticien.') + '</p></div>' : '') + '</section>' +

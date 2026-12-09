@@ -9,6 +9,7 @@
   var MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var MODE_LBL = { cabinet: 'Cabinet', visio: 'Visio', domicile: 'Domicile' };
   var MODE_LONG = { cabinet: 'au cabinet', visio: 'en visio', domicile: 'à domicile' };
+  var PAY_LBL = { carte: 'Carte bancaire', especes: 'Espèces', cheque: 'Chèque', virement: 'Virement' };
   var LANG_LBL = { fr: 'Français', en: 'Anglais', es: 'Espagnol', de: 'Allemand', it: 'Italien', lsf: 'LSF' };
 
   function sb() { return window.HOL_SB && window.HOL_SB.client; }
@@ -69,6 +70,7 @@
       offers: offers.map(function (o) { return { id: o.id, name: o.nom, detail: o.duree_minutes + ' min · ' + MODE_LONG[o.mode], price: o.prix_euros + ' €', prix: o.prix_euros, duree: o.duree_minutes, mode: o.mode }; }),
       modes: modes.map(function (m) { return MODE_LBL[m]; }),
       langs: langs.length ? langs : ['Français'],
+      paiements: (row.moyens_paiement || []).map(function (k) { return PAY_LBL[k]; }).filter(Boolean),
       site: row.site_web || '', insta: (row.instagram || '').replace(/^@/, ''),
       photo: photoUrl((row.photos || {}).principale),
       gallery: [['cabinet', 'Le cabinet'], ['seance', 'En séance']].map(function (k) { return { url: photoUrl((row.photos || {})[k[0]]), label: k[1] }; }).filter(function (g) { return g.url; }),
@@ -80,7 +82,7 @@
     return r;
   }
 
-  var COLS = 'utilisateur_id,slug,nom_affiche,discipline_principale_id,disciplines_complementaires,presentation,parcours,adresse,ville,code_postal,langues,modes_seance,site_web,instagram,statut_publication,photos,conditions_annulation,fondateur';
+  var COLS = 'utilisateur_id,slug,nom_affiche,discipline_principale_id,disciplines_complementaires,presentation,parcours,adresse,ville,code_postal,langues,modes_seance,site_web,instagram,statut_publication,photos,conditions_annulation,fondateur,moyens_paiement';
 
   function fetchAll(rows) {
     var c = sb(), ids = rows.map(function (r) { return r.utilisateur_id; });

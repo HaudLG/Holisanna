@@ -411,6 +411,7 @@
 
   /* Correspondances interface ↔ base */
   var MODES_UI = { cabinet: 'Cabinet', visio: 'Visio', domicile: 'À domicile' };
+  var PAY_UI = { carte: 'Carte bancaire', especes: 'Espèces', cheque: 'Chèque', virement: 'Virement' };
   var LANGS_UI = { fr: 'Français', en: 'Anglais', es: 'Espagnol', it: 'Italien', lsf: 'LSF' };
   function invert(o) { var r = {}; Object.keys(o).forEach(function (k) { r[o[k]] = k; }); return r; }
   var discById = {}, discByName = {}, ficheErr = false, ficheDb = false;
@@ -440,6 +441,7 @@
         adresse: p.adresse || '', ville: p.ville || '',
         modes: (p.modes_seance || []).map(function (m) { return MODES_UI[m]; }).filter(Boolean),
         langs: (p.langues || []).map(function (l) { return LANGS_UI[l]; }).filter(Boolean),
+        pay: (p.moyens_paiement || []).map(function (k) { return PAY_UI[k]; }).filter(Boolean),
         site: p.site_web || '', insta: p.instagram || '', cp: p.code_postal || '',
         siret: p.siret || '', rcAss: p.rc_pro_assureur || '', rcEch: p.rc_pro_echeance || '', rcOk: !!p.rc_pro_declaree_le, rcDate: p.rc_pro_declaree_le || null,
         photos: (p.photos && typeof p.photos === 'object') ? p.photos : {},
@@ -453,7 +455,7 @@
   var COND_DEFAUT = 'Annulation gratuite jusqu’à 24 heures avant la séance. Au-delà, la séance peut être due.';
   function persistFiche() {
     var c = HOL.sb(), f = fiche;
-    var mi = invert(MODES_UI), li = invert(LANGS_UI);
+    var mi = invert(MODES_UI), li = invert(LANGS_UI), pi = invert(PAY_UI);
     return c.auth.getUser().then(function (r) {
       var id = r.data.user.id;
       return Promise.all([
@@ -466,6 +468,7 @@
           adresse: f.adresse.trim() || null, ville: f.ville.trim() || null,
           modes_seance: f.modes.map(function (m) { return mi[m]; }),
           langues: f.langs.map(function (l) { return li[l]; }),
+          moyens_paiement: (f.pay || []).map(function (l) { return pi[l]; }).filter(Boolean),
           site_web: f.site.trim() || null, instagram: f.insta.trim() || null,
           siret: (f.siret || '').replace(/\s/g, '') || null, rc_pro_assureur: (f.rcAss || '').trim() || null, rc_pro_echeance: f.rcEch || null,
           conditions_annulation: (f.cond || '').slice(0, 300).trim() || null,
@@ -560,7 +563,7 @@
       if (ficheErr) fiche = JSON.parse(JSON.stringify(d.s.fiche));
       else return '<div class="sec-head"><h2>Modifier ma fiche</h2></div><p class="fcard__lead">Chargement de votre fiche…</p>';
     }
-    ['comp', 'modes', 'langs'].forEach(function (k) { if (!fiche[k]) fiche[k] = []; });
+    ['comp', 'modes', 'langs', 'pay'].forEach(function (k) { if (!fiche[k]) fiche[k] = []; });
     var f = fiche, done = [f.nom, f.disc, f.pres, f.parcours, f.adresse, f.ville, f.tel, f.site].filter(function (v) { return v && v.trim(); }).length;
     return '<div class="sec-head" style="flex-wrap:wrap"><h2>Modifier ma fiche</h2></div>' +
       pubCard() + '<div class="fcard"><div class="fcard__title">Identité</div><div class="fgrid">' + field('nom', 'Nom affiché') +
@@ -571,6 +574,7 @@
       '<div class="fcard"><div class="fcard__title">Lieu et modalités</div><div class="fgrid fgrid--200" style="margin-bottom:20px">' + field('adresse', 'Adresse du cabinet') + field('ville', 'Ville', 'city') + '</div>' +
       '<div style="margin-bottom:20px"><span class="flabel">Modes de séance</span>' + chips('modes', ['Cabinet', 'Visio', 'À domicile']) + '</div>' +
       '<div style="margin-bottom:20px"><span class="flabel">Langues parlées</span>' + chips('langs', ['Français', 'Anglais', 'Espagnol', 'Italien', 'LSF']) + '</div>' +
+      '<div style="margin-bottom:20px"><span class="flabel">Moyens de paiement acceptés</span>' + chips('pay', ['Carte bancaire', 'Espèces', 'Chèque', 'Virement']) + '</div>' +
       '<div class="ffield"><label for="f-cond">Conditions d’annulation</label><textarea id="f-cond" data-f="cond" rows="3" maxlength="300">' + esc(f.cond == null ? '' : f.cond) + '</textarea><div class="ffield__count" id="ccount">' + (f.cond || '').length + ' / 300 caractères · affiché sur votre fiche et au moment de la réservation</div></div></div>' +
       '<div class="fcard"><div class="fcard__title" style="margin-bottom:6px">Photos</div><p class="fcard__lead" style="margin-top:0">Trois images suffisent : vous, le lieu, une séance. Format paysage, lumière naturelle. JPEG, PNG ou WebP : l’image est automatiquement allégée. Sur votre fiche, les photos sont recadrées (portrait, galerie) : placez le sujet au centre.</p>' +
       photosHtml() + '</div>' +
