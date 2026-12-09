@@ -54,10 +54,13 @@
 
   /* ----- Filtrage et tri ----- */
   function inter(a, b) { return a.some(function (x) { return b.indexOf(x) !== -1; }); }
+  /* Comparaison sans accents ni majuscules */
+  function norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function matches(p) {
-    var q = s.q.trim().toLowerCase(), c = s.city.trim().toLowerCase(), m = M(p);
-    return (!q || p.discipline.toLowerCase().indexOf(q) !== -1 || p.name.toLowerCase().indexOf(q) !== -1)
-      && (!c || (p.place + ' ' + (p.cp || '')).toLowerCase().indexOf(c) !== -1)
+    var q = norm(s.q.trim()), c = norm(s.city.trim()), m = M(p);
+    var discs = [p.discipline].concat(p.comp || []).map(norm);
+    return (!q || discs.some(function (d) { return d.indexOf(q) !== -1; }) || norm(p.name).indexOf(q) !== -1)
+      && (!c || norm(p.place + ' ' + (p.cp || '')).indexOf(c) !== -1)
       && (s.pillar === 'all' || p.pillar === s.pillar)
       && (!s.fPillars.length || s.fPillars.indexOf(p.pillar) !== -1)
       && (!s.fModes.length || inter(s.fModes, m.modes))
