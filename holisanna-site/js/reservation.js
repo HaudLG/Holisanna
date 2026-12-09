@@ -33,7 +33,7 @@
       (stillFree ? '' : '<div class="warn">Ce créneau n’est plus disponible. <a href="' + 'praticien.html?id=' + prat.id + '">Choisir un autre horaire</a></div>') +
       '<div class="bgrid"><div><div class="label-s" style="margin-bottom:14px">Votre séance</div><div class="recap">' +
       rows.map(function (r) { return '<div class="recap__row"><span class="recap__k">' + r[0] + '</span><span class="recap__v">' + r[1] + '</span></div>'; }).join('') +
-      '</div><div class="note-olive">Séance confirmée = une couche ajoutée à votre cocktail bien-être.</div></div>' +
+      '</div><div class="note-olive">Une fois la séance réalisée, une couche s’ajoute à votre cocktail bien-être.</div></div>' +
       '<div><div class="label-s" style="margin-bottom:14px">Règlement</div>' +
       '<div class="pay-box"><strong>Règlement sur place</strong><span>Vous réglez directement le praticien le jour de la séance. Rien à payer maintenant, annulation gratuite jusqu’à 24 h avant.</span></div>' +
       '<div class="pay-total"><span>À régler le jour de la séance</span><span>' + prat.price + ' €</span></div>' +
@@ -107,7 +107,7 @@
         '<div class="warn" id="warn"' + (ok ? ' hidden' : '') + '>Ce créneau n’est plus disponible. <a href="' + back + '">Choisir un autre horaire</a></div>' +
         '<div class="bgrid"><div><div class="label-s" style="margin-bottom:14px">Votre séance</div><div class="recap">' +
         rows.map(function (r) { return '<div class="recap__row"><span class="recap__k">' + r[0] + '</span><span class="recap__v">' + r[1] + '</span></div>'; }).join('') +
-        '</div><div class="note-olive">Séance confirmée = une couche ajoutée à votre cocktail bien-être.</div></div>' +
+        '</div><div class="note-olive">Une fois la séance réalisée, une couche s’ajoute à votre cocktail bien-être.</div></div>' +
         '<div><div class="label-s" style="margin-bottom:14px">Règlement</div>' +
         '<div class="pay-box"><strong>Règlement sur place</strong><span>Vous réglez directement le praticien le jour de la séance. Rien à payer maintenant.' + (p.paiements && p.paiements.length ? ' Moyens acceptés : ' + esc(p.paiements.join(', ')).toLowerCase() + '.' : '') + '</span></div>' +
         '<div class="pay-total"><span>À régler le jour de la séance</span><span>' + (offer ? esc(offer.prix) : '') + ' €</span></div>' +

@@ -132,7 +132,7 @@
       '<div class="pcard__avail" style="color:' + avail[1] + '">' + avail[0] + '</div></div>' +
       '<div class="pcard__main"><div class="tags"><span class="tag" style="' + tagStyle + '">' + pl.label + '</span><span class="tag" style="' + tagStyle + '">' + p.discipline + '</span></div>' +
       '<div class="pcard__name-row"><a class="pcard__name" href="' + profile + '">' + p.name + '</a>' +
-      (p.founder ? '<span class="badge-founder">★ MEMBRE FONDATEUR</span>' : '') + '</div>' +
+      (p.founder ? '<span class="badge-founder" title="A rejoint Holisanna avant son ouverture officielle" aria-label="Membre fondateur : a rejoint Holisanna avant son ouverture officielle">★ MEMBRE FONDATEUR</span>' : '') + '</div>' +
       '<div class="pcard__place">' + p.place + (distance ? ' · ' + distance : '') + '</div>' +
       '<p class="pcard__teaser">' + p.teaser + '</p>' +
       '<div class="modes">' + m.modes.map(function (x) { return '<span class="mode">' + x + '</span>'; }).join('') + '</div>' +

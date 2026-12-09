@@ -239,7 +239,7 @@
     var s = d.s;
     if (!s.sessions.length) {
       return '<div class="cocktail-empty"><img src="assets/illustration-cocktail-bien-etre.png" alt=""><h2>Votre verre est encore vide</h2>' +
-        '<p>Chaque séance passée ajoute une couche, dans la couleur de son pilier. La première suffit à commencer.</p>' +
+        '<p>Chaque séance réalisée ajoute une couche, dans la couleur de son pilier. La première suffit à commencer.</p>' +
         '<div class="btn-row-c"><a class="btn-rose" href="recherche.html">TROUVER UN PRATICIEN</a><button class="btn-ghost2" type="button" data-act="demo">VOIR UN EXEMPLE REMPLI</button></div></div>';
     }
     var total = Math.max(s.sessions.length, 1);

@@ -81,7 +81,7 @@
       '<section class="panel panel--identity">' +
         (p.photo ? '<div class="photo" style="background:url(' + p.photo + ') center/cover"></div>' : '<div class="photo" style="background:' + pr.bg + '"><div class="photo__initials" style="color:' + pr.color + '">' + esc(pr.initials) + '</div>' + (p.real ? '' : '<div class="photo__soon" style="color:' + pr.color + '">Photo à venir</div>') + '</div>') +
         '<div class="identity"><div class="identity__top"><span class="identity__pillar" style="color:' + pr.color + '">' + pr.pillarLabel + '</span>' +
-        (p.founder ? '<span class="badge-founder">★ MEMBRE FONDATEUR</span>' : '') + (p.real && p.published && window.HOL_FAV ? '<span style="margin-left:auto">' + HOL_FAV.btn(p.uid) + '</span>' : '') + '</div>' +
+        (p.founder ? '<span class="badge-founder" title="A rejoint Holisanna avant son ouverture officielle" aria-label="Membre fondateur : a rejoint Holisanna avant son ouverture officielle">★ MEMBRE FONDATEUR</span>' : '') + (p.real && p.published && window.HOL_FAV ? '<span style="margin-left:auto">' + HOL_FAV.btn(p.uid) + '</span>' : '') + '</div>' +
         '<h1>' + esc(p.name) + '</h1><div class="identity__sub">' + esc(p.discipline) + (p.place ? ' · ' + esc(p.place) : '') + '</div>' +
         '<div class="identity__meta">' + meta + '</div>' + writeBtn(p, pr) + '</div>' +
       '</section>' +
