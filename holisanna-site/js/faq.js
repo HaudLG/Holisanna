@@ -28,7 +28,7 @@
       {
         "id": "q4a",
         "q": "Que signifie « Membre fondateur » ?",
-        "a": "Ce badge distingue les praticiens qui ont rejoint Holisanna avant son ouverture officielle, en décembre 2026. Ce n’est ni une qualification ni un label de qualité : il signifie simplement qu’ils étaient là dès le début."
+        "a": "Ce badge distingue les praticiens qui ont rejoint Holisanna avant son ouverture officielle, en décembre 2026, et qui ont pu contribuer, par leurs avis et leurs conseils, à l’amélioration de la plateforme. Ce n’est ni une qualification ni un label de qualité : il signifie simplement qu’ils étaient là dès le début."
       },
       {
         "id": "q5",
