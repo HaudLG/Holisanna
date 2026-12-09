@@ -26,6 +26,11 @@
         "a": "Pas de contrôle de diplôme, ni des justificatifs pour l’instant. Chaque praticien signe la charte éthique et déclare sa formation, son SIRET et son assurance RC Pro ; nous comptons sur vos signalements pour retirer toute fiche qui manque à la charte."
       },
       {
+        "id": "q4a",
+        "q": "Que signifie « Membre fondateur » ?",
+        "a": "Ce badge distingue les praticiens qui ont rejoint Holisanna avant son ouverture officielle, en décembre 2026. Ce n’est ni une qualification ni un label de qualité : il signifie simplement qu’ils étaient là dès le début."
+      },
+      {
         "id": "q5",
         "q": "Comment écrire un avis ?",
         "a": "Après une séance passée, l’avis vous est proposé depuis « Mes avis ». Il porte sur une séance réellement suivie, est publié tel que vous l’écrivez, et le praticien dispose d’un droit de réponse. Il ne se modifie pas depuis le site : pour le corriger ou le faire retirer, écrivez-nous à contact@holisanna.fr. Holisanna peut retirer un avis contraire aux conditions d’utilisation, et un avis abusif peut être signalé à la même adresse."
