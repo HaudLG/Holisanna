@@ -146,11 +146,16 @@
       ? '<div class="site-user"><div class="site-user__avatar">' + esc(who().initials) + '</div><div class="site-user__name">' + esc(who().short) + '</div>' +
         '<button class="site-user__out" type="button" id="logout">Sortir</button></div>'
       : '<div class="site-user"><a class="btn btn-outline" href="connexion.html">Se connecter</a></div>';
+    // Accès compte, visible sur mobile à droite de l'en-tête : icône personne (déconnecté) ou initiales (connecté)
+    var account = s.loggedIn
+      ? '<a class="nav-account nav-account--in" href="' + (pro ? 'espace-praticien.html' : 'espace.html') + '" aria-label="Mon espace">' + esc(who().initials) + '</a>'
+      : '<a class="nav-account" href="connexion.html" aria-label="Se connecter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>';
     host.innerHTML =
       '<header class="site-header"><div class="site-header__inner">' +
       '<a class="brand" href="index.html"><img src="assets/logo-holisanna-mark.png" alt="">' +
       '<div><div class="brand__name">HOLISANNA</div><div class="brand__tag">Fil Web to Feel Well</div></div></a>' +
       '<button class="nav-burger" type="button" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      account +
       '<nav class="site-nav" aria-label="Navigation principale">' +
       item('accueil', 'Accueil', 'index.html') +
       item('recherche', 'Rechercher', 'recherche.html') +
