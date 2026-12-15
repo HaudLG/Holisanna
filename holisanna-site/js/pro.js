@@ -185,7 +185,7 @@
       (mob ? '<div class="agenda-nav"><button class="chipbtn chipbtn--s" type="button" data-act="day-prev" aria-label="Jour précédent">‹</button><button class="chipbtn chipbtn--s" type="button" data-act="day-today">Aujourd’hui</button><button class="chipbtn chipbtn--s" type="button" data-act="day-next" aria-label="Jour suivant">›</button></div>' : '<div style="display:flex;gap:6px;align-items:center;margin-right:auto;margin-left:14px"><button class="chipbtn chipbtn--s" type="button" data-act="week-prev" aria-label="Semaine précédente">‹</button><button class="chipbtn chipbtn--s" type="button" data-act="week-today">Cette semaine</button><button class="chipbtn chipbtn--s" type="button" data-act="week-next" aria-label="Semaine suivante">›</button></div>') +
       (d.empty ? '<button class="btn-rose btn-rose--s" type="button" data-act="open-slots">OUVRIR DES CRÉNEAUX</button>' : '') +
       '<div class="legend">' + legend.map(function (g) { return '<span><i style="background:' + g[1] + ';border-color:' + g[2] + '"></i>' + g[0] + '</span>'; }).join('') + '</div></div>' +
-      '<div class="agenda-grid"><div class="agenda-row" style="' + cols + '"><div></div>' + days.map(function (x) { return '<div class="agenda-row__h"' + (x === today ? ' style="color:var(--rose)"' : '') + '>' + dayLabel(x) + '</div>'; }).join('') + '</div>' + rows + '</div></div>';
+      '<div class="agenda-grid"><div class="agenda-row" style="' + cols + '"><div></div>' + days.map(function (x) { return '<div class="agenda-row__h"' + (x === today ? ' style="color:var(--rose-text)"' : '') + '>' + dayLabel(x) + '</div>'; }).join('') + '</div>' + rows + '</div></div>';
   }
   var RSTAT = { confirmee: ['confirmed', '✓ Confirmé'], honoree: ['confirmed', '✓ Honorée'], absente: ['cancelled', 'Absente'], annulee_explorateur: ['cancelled', '✕ Annulée par l’explorateur'], annulee_praticien: ['cancelled', '✕ Annulée par vous'] };
   function resa() {
@@ -204,7 +204,7 @@
     var b = db.allResas.concat(db.resas).filter(function (x) { return x.id === resaSel; })[0]; if (!b) return '';
     var ok = b.statut === 'confirmee' && new Date(b.debut).getTime() > Date.now();
     return '<div class="modal-back" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal__k" style="color:var(--gold)">Réservation</div><h3>' + esc(b.client_nom) + '</h3>' +
+      '<div class="modal__k" style="color:var(--gold-text)">Réservation</div><h3>' + esc(b.client_nom) + '</h3>' +
       '<div class="recap" style="margin-bottom:18px"><div class="recap__row"><span class="recap__k">Séance</span><span class="recap__v">' + esc(b.prestation_nom) + ' · ' + esc(b.duree_minutes) + ' min</span></div>' +
       '<div class="recap__row"><span class="recap__k">Créneau</span><span class="recap__v">' + esc(when(b.debut)) + '</span></div>' +
       '<div class="recap__row"><span class="recap__k">À régler sur place</span><span class="recap__v">' + esc(b.prix_annonce) + ' €</span></div>' +
@@ -225,7 +225,7 @@
     return '<aside class="rside"><div class="rside__block"><div class="rside__title" style="margin-bottom:14px">Aujourd’hui</div>' +
       (todayR.length ? todayR.map(function (b) { return '<div class="today"><span class="today__t">' + fromIso(b.debut).hm.replace(':', 'h') + '</span><div style="min-width:0"><div class="today__c">' + esc(b.client_nom) + '</div><div class="today__o" style="color:var(--olive)">' + esc(b.prestation_nom) + ' · ' + esc(b.duree_minutes) + ' min</div></div></div>'; }).join('')
         : '<div class="today-sub" style="margin-top:0">Aucune séance prévue aujourd’hui.</div>') + '</div>' +
-      '<div class="rside__block"><div class="rside__row" style="margin-bottom:10px"><span class="rside__label">Complétude de ma fiche</span><span style="font-size:11px;color:var(--gold)">' + pct + '%</span></div>' +
+      '<div class="rside__block"><div class="rside__row" style="margin-bottom:10px"><span class="rside__label">Complétude de ma fiche</span><span style="font-size:11px;color:var(--gold-text)">' + pct + '%</span></div>' +
       '<div class="compl__bar"><div style="width:' + pct + '%"></div></div>' +
       compl.map(function (c) { return '<div class="compl__item"><span style="color:' + (c[1] ? 'var(--olive)' : 'var(--slate-lt)') + '">' + (c[1] ? '✓' : '○') + '</span><span style="color:' + (c[1] ? 'var(--slate-md)' : 'var(--slate-lt)') + '">' + c[0] + '</span></div>'; }).join('') +
       '<a class="btn-dark2" href="pro-fiche.html" style="margin-top:12px">' + (pct >= 100 ? 'Modifier' : 'Compléter') + ' ma fiche →</a></div>' +
@@ -282,7 +282,7 @@
   function offerModal() {
     var f = offerForm;
     return '<div class="modal-back" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal__k" style="color:var(--gold)">Mes prestations</div><h3>' + (f.id ? 'Modifier la prestation' : 'Nouvelle prestation') + '</h3>' +
+      '<div class="modal__k" style="color:var(--gold-text)">Mes prestations</div><h3>' + (f.id ? 'Modifier la prestation' : 'Nouvelle prestation') + '</h3>' +
       '<p class="modal__lead">Le tarif affiché est celui que l’explorateur retrouve sur votre fiche. La séance se règle sur place : Holisanna n’encaisse rien.</p>' +
       '<div class="ffield" style="margin-bottom:16px"><label for="o-nom">Nom de la prestation</label><input id="o-nom" data-of="nom" maxlength="120" value="' + esc(f.nom) + '" placeholder="Massage bien-être"></div>' +
       '<div class="fgrid fgrid--200" style="margin-bottom:16px"><div class="ffield"><label for="o-duree">Durée (minutes)</label><input id="o-duree" data-of="duree" inputmode="numeric" value="' + esc(f.duree) + '" placeholder="60"></div>' +
@@ -520,7 +520,7 @@
     return '<div class="fcard"><div class="fcard__title">Publication</div>' +
       '<p class="fcard__lead" style="margin-top:0">' + (on ? 'Votre fiche est <strong>en ligne</strong> : les explorateurs la trouvent dans la recherche et peuvent voir vos prestations et vos créneaux libres.'
         : 'Votre fiche est un <strong>brouillon</strong> : seule vous la voyez. Pour la publier, il faut un nom, une discipline principale, une présentation, une ville, un mode de séance, au moins une prestation visible, une photo de profil, votre numéro de SIRET et votre assurance RC Pro.' + (db.abo && db.abo.statut === 'avant_essai' ? ' <strong>La première publication démarre votre essai gratuit</strong> (puis Fil Continu 9,99 € ou Fil Libre 11,99 € par mois).' : '') + (db.abo && db.abo.statut === 'expire' ? ' Votre essai gratuit est terminé : choisissez une formule dans « Abonnement &amp; factures » pour la remettre en ligne.' : '')) + '</p>' +
-      (!on && ficheDb ? (mq.length ? '<p class="fcard__lead" style="margin:10px 0 0"><strong>Il vous manque encore :</strong> ' + mq.map(function (t) { return t === 'au moins une prestation visible' ? '<a href="pro-prestations.html" style="color:var(--rose);text-decoration:underline">' + t + '</a>' : t; }).join(', ') + '.</p>' : '<p class="fcard__lead" style="margin:10px 0 0;color:var(--olive)"><strong>Tout est prêt : vous pouvez publier votre fiche.</strong></p>') : '') +
+      (!on && ficheDb ? (mq.length ? '<p class="fcard__lead" style="margin:10px 0 0"><strong>Il vous manque encore :</strong> ' + mq.map(function (t) { return t === 'au moins une prestation visible' ? '<a href="pro-prestations.html" style="color:var(--rose-text);text-decoration:underline">' + t + '</a>' : t; }).join(', ') + '.</p>' : '<p class="fcard__lead" style="margin:10px 0 0;color:var(--olive)"><strong>Tout est prêt : vous pouvez publier votre fiche.</strong></p>') : '') +
       (!on && ficheDb && db.charteOk === false ? '<label class="accept" style="margin:14px 0 0"><input type="checkbox" id="sign-charte"><span>Je m’engage à respecter la <a href="charte.html" target="_blank" rel="noopener">charte éthique</a> d’Holisanna. *</span></label>' : '') +
       '<div class="fbtns" style="margin-top:14px">' + (on
         ? '<button class="btn-ghost2" type="button" data-act="unpublish">RETIRER MA FICHE DE LA RECHERCHE</button>'
@@ -595,15 +595,15 @@
     if (modal === 'reply') {
       var av = db.avis.filter(function (x) { return x.id === replySel; })[0]; if (!av) return '';
       return '<div class="modal-back" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true">' +
-        '<div class="modal__k" style="color:var(--gold)">Avis de ' + esc(av.auteur_nom) + '</div><h3>Répondre</h3>' +
+        '<div class="modal__k" style="color:var(--gold-text)">Avis de ' + esc(av.auteur_nom) + '</div><h3>Répondre</h3>' +
         '<p class="modal__lead" style="margin-bottom:10px">« ' + esc(av.commentaire) + ' »<br>Votre réponse sera publique et ne pourra plus être modifiée.</p>' +
         '<textarea id="reply-text" rows="4" maxlength="1200" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);font:inherit;margin-bottom:6px">' + esc(replyText) + '</textarea>' +
-        '<div id="reply-warn" class="modal__lead" style="color:var(--rose);min-height:18px;margin:0 0 8px"></div>' +
+        '<div id="reply-warn" class="modal__lead" style="color:var(--rose-text);min-height:18px;margin:0 0 8px"></div>' +
         '<div class="modal__btns"><button class="btn-dark2" type="button" data-act="send-reply">PUBLIER MA RÉPONSE</button><button class="btn-ghost2" type="button" data-act="close">ANNULER</button></div></div></div>';
     }
     var n = slotDays.length * slotTimes.length;
     return '<div class="modal-back" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal__k" style="color:var(--gold)">Agenda · semaine du ' + weekLabel() + '</div><h3>Ouvrir des créneaux</h3>' +
+      '<div class="modal__k" style="color:var(--gold-text)">Agenda · semaine du ' + weekLabel() + '</div><h3>Ouvrir des créneaux</h3>' +
       '<p class="modal__lead">Choisissez les jours, puis les heures à rendre réservables. Les créneaux déjà réservés ne sont pas touchés.</p>' +
       '<div class="modal__group"><div class="modal__label">Jours</div><div class="chipset chipset--tight">' + weekDays().map(function (x) {
         var past = x < todayYmd();

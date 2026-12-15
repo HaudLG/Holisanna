@@ -345,7 +345,7 @@
       '<p class="modal__lead" style="margin-bottom:10px">' + esc(h.discipline) + ' · ' + esc(h.date) + '. Votre avis est public, signé de votre prénom.</p>' +
       '<div style="margin-bottom:10px">' + stars + '</div>' +
       '<textarea id="rv-text" rows="5" maxlength="1200" placeholder="Racontez votre séance en quelques mots (10 caractères minimum)" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);font:inherit;margin-bottom:6px">' + esc(rv.text) + '</textarea>' +
-      '<div id="rv-warn" class="modal__lead" style="color:var(--rose);min-height:18px;margin:0 0 8px"></div>' +
+      '<div id="rv-warn" class="modal__lead" style="color:var(--rose-text);min-height:18px;margin:0 0 8px"></div>' +
       '<div class="modal__btns"><button class="btn-rose" type="button" data-act="send-review"' + (rv.busy ? ' disabled' : '') + '>PUBLIER MON AVIS</button><button class="btn-ghost2" type="button" data-act="close">PLUS TARD</button></div></div></div>';
   }
   function modalHtml() {
@@ -354,7 +354,7 @@
     var r = rd.list.filter(function (x) { return x.id === cancelId; })[0]; if (!r) return '';
     var free = Date.now() <= new Date(r.annulable_jusqu_au).getTime();
     return '<div class="modal-back" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal__k" style="color:var(--rose)">Annuler la séance</div><h3>Annuler ce rendez-vous ?</h3>' +
+      '<div class="modal__k" style="color:var(--rose-text)">Annuler la séance</div><h3>Annuler ce rendez-vous ?</h3>' +
       '<p class="modal__lead" style="margin-bottom:18px">' + esc(r.prestation_nom) + ' avec ' + esc(r.praticien_nom) + ', ' + esc(whenLong(r.debut)) + '. ' +
       (free ? 'Nous sommes à plus de 24 heures du rendez-vous : l’annulation est gratuite et le créneau sera rouvert.' : 'Nous sommes à moins de 24 heures du rendez-vous : l’annulation en ligne n’est plus possible. Contactez directement le praticien.') + '</p>' +
       '<div class="modal__btns">' + (free ? '<button class="btn-rose" type="button" data-act="cancel" data-id="' + r.id + '">CONFIRMER L’ANNULATION</button>' : '') + '<button class="btn-ghost2" type="button" data-act="close">GARDER LE RENDEZ-VOUS</button></div></div></div>';

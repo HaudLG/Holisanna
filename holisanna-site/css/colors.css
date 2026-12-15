@@ -1,11 +1,11 @@
 :root{
---olive:#6B7A5C;--olive-lt:#8F9E7E;--olive-bg:#EEF1EA;
+--olive:#5A6849;--olive-lt:#8F9E7E;--olive-bg:#EEF1EA;
 --rose:#D4907A;--rose-lt:#E8B4A0;--rose-bg:#FAF0EB;
---gold:#C4A882;--gold-bg:#F5EFE6;
+--gold:#C4A882;--gold-bg:#F5EFE6;--gold-text:#80683F;--rose-text:#A85A44;
 --ivory:#FAF6EE;--ivory-2:#F2EBE0;--ivory-3:#E8DFD0;
---slate:#3A3830;--slate-md:#7A766E;--slate-lt:#B5B0A8;
+--slate:#3A3830;--slate-md:#5A564E;--slate-lt:#736F67;
 --border:#DDD8CE;
---error:#C0392B;--success:#6B7A5C;
+--error:#C0392B;--success:#5A6849;
 --white:#FFFFFF;
 --text-heading:var(--slate);
 --text-body:var(--slate-md);
