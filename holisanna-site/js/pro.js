@@ -392,8 +392,8 @@
     savePhotos(next).then(function () { HOL.sb().storage.from('photos').remove([old]); render(); HOL.toast('Photo retirée.'); })
       .catch(function () { HOL.toast('Suppression impossible pour le moment.'); });
   }
-  var MAIN_SPECS = ['Naturopathie', 'Sophrologie', 'Kinésiologie', 'Hypnothérapie', 'Massage bien-être', 'Reiki', 'EFT', 'PNL', 'Yoga', 'Réflexologie', 'Autre'];
-  var COMP_SPECS = ['Phytothérapie', 'Iridologie', 'Breathwork', 'Janzu / Watsu', 'Aromathérapie', 'Nutrition', 'Coaching mental', 'Astrologie', 'Chamanisme'];
+  var COMP_SPECS = D.DISCIPLINES;
+  var MAIN_SPECS = D.DISCIPLINES.concat(['Autre']);
   function chips(key, options) {
     return '<div class="chipset">' + options.map(function (o) {
       var on = fiche[key].indexOf(o) !== -1;
@@ -463,7 +463,7 @@
         c.from('profils_praticien').update({
           nom_affiche: f.nom.trim() || null,
           discipline_principale_id: discByName[f.disc] || null,
-          disciplines_complementaires: f.comp.map(function (n) { return discByName[n]; }).filter(Boolean),
+          disciplines_complementaires: f.comp.filter(function (n) { return n !== f.disc; }).map(function (n) { return discByName[n]; }).filter(Boolean),
           presentation: f.pres.slice(0, 600).trim() || null, parcours: f.parcours.trim() || null,
           adresse: f.adresse.trim() || null, ville: f.ville.trim() || null,
           modes_seance: f.modes.map(function (m) { return mi[m]; }),
@@ -567,8 +567,8 @@
     var f = fiche, done = [f.nom, f.disc, f.pres, f.parcours, f.adresse, f.ville, f.tel, f.site].filter(function (v) { return v && v.trim(); }).length;
     return '<div class="sec-head" style="flex-wrap:wrap"><h2>Modifier ma fiche</h2></div>' +
       pubCard() + '<div class="fcard"><div class="fcard__title">Identité</div><div class="fgrid">' + field('nom', 'Nom affiché') +
-      '<div class="ffield"><label for="f-disc">Discipline principale</label><select id="f-disc" data-f="disc">' + MAIN_SPECS.map(function (o) { return '<option' + (o === f.disc ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div></div>' +
-      '<div class="fblock"><span class="flabel">Disciplines complémentaires</span>' + chips('comp', COMP_SPECS) + '</div></div>' +
+      '<div class="ffield"><label for="f-disc">Discipline principale</label><select id="f-disc" data-f="disc">' + (MAIN_SPECS.indexOf(f.disc) === -1 && f.disc ? MAIN_SPECS.concat([f.disc]) : MAIN_SPECS).map(function (o) { return '<option' + (o === f.disc ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="fblock"><span class="flabel">Disciplines complémentaires</span>' + chips('comp', COMP_SPECS.filter(function (o) { return o !== f.disc; })) + '</div></div>' +
       '<div class="fcard"><div class="fcard__title">Présentation</div><div class="ffield" style="margin-bottom:18px"><label for="f-pres">Ce que vous proposez</label><textarea id="f-pres" data-f="pres" rows="4">' + esc(f.pres) + '</textarea><div class="ffield__count" id="pcount">' + f.pres.length + ' / 600 caractères</div></div>' +
       '<div class="ffield"><label for="f-parcours">Parcours et formation</label><textarea id="f-parcours" data-f="parcours" rows="3">' + esc(f.parcours) + '</textarea></div></div>' +
       '<div class="fcard"><div class="fcard__title">Lieu et modalités</div><div class="fgrid fgrid--200" style="margin-bottom:20px">' + field('adresse', 'Adresse du cabinet') + field('ville', 'Ville', 'city') + '</div>' +
@@ -864,7 +864,7 @@
       var p = document.getElementById('pcount'); if (p) p.textContent = fiche.pres.length + ' / 600 caractères';
       var cc = document.getElementById('ccount'); if (cc) cc.textContent = (fiche.cond || '').length + ' / 300 caractères · affiché sur votre fiche et au moment de la réservation';
     });
-    root.addEventListener('change', function (e) { if (e.target.dataset.fc) { fiche[e.target.dataset.fc] = e.target.checked; return; } if (e.target.dataset.of) offerForm[e.target.dataset.of] = e.target.value; if (e.target.dataset.f === 'disc') fiche.disc = e.target.value; });
+    root.addEventListener('change', function (e) { if (e.target.dataset.fc) { fiche[e.target.dataset.fc] = e.target.checked; return; } if (e.target.dataset.of) offerForm[e.target.dataset.of] = e.target.value; if (e.target.dataset.f === 'disc') { fiche.disc = e.target.value; fiche.comp = (fiche.comp || []).filter(function (n) { return n !== fiche.disc; }); root.querySelectorAll('.chipbtn[data-key="comp"]').forEach(function (b) { var same = b.dataset.v === fiche.disc; b.hidden = same; if (same) { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); } }); } });
     root.addEventListener('keydown', function (e) { M.onKey(e); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal) ACTIONS.close(); });
     render();

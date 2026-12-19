@@ -157,8 +157,8 @@
 
   /* ===== Inscription praticien ===== */
   function pagePraticien() {
-    var MAIN = ['Naturopathie', 'Sophrologie', 'Kinésiologie', 'Hypnothérapie', 'Massage bien-être', 'Reiki', 'EFT', 'PNL', 'Yoga', 'Réflexologie', 'Autre'];
-    var COMP = ['Phytothérapie', 'Iridologie', 'Breathwork', 'Janzu / Watsu', 'Aromathérapie', 'Nutrition', 'Coaching mental', 'Astrologie', 'Chamanisme'];
+    var COMP = D.DISCIPLINES;
+    var MAIN = D.DISCIPLINES.concat(['Autre']);
     var st = { main: [], comp: [], plan: 'Fil Libre', pay: 'card' };
 
     function specs(hostId, list, key, max) {
@@ -167,7 +167,11 @@
         return '<button type="button" class="spec' + (st[key].indexOf(l) !== -1 ? ' is-on' : '') + '" data-v="' + l + '" aria-pressed="' + (st[key].indexOf(l) !== -1) + '">' + l + '</button>';
       }).join('');
     }
-    function paintSpecs() { specs('main-specs', MAIN, 'main', 2); specs('comp-specs', COMP, 'comp', 3); }
+    function paintSpecs() {
+      st.comp = st.comp.filter(function (c) { return st.main.indexOf(c) === -1; });
+      specs('main-specs', MAIN, 'main', 2);
+      specs('comp-specs', COMP.filter(function (c) { return st.main.indexOf(c) === -1; }), 'comp', 3);
+    }
     function bindSpecs(hostId, key, max) {
       $(hostId).addEventListener('click', function (e) {
         var b = e.target.closest('.spec'); if (!b) return;

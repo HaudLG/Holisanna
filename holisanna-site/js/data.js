@@ -415,7 +415,14 @@
     };
   }
 
+  /* Liste unique des disciplines (principales ET complémentaires), ordre alphabétique.
+     « Autre » n'est proposé qu'en discipline principale. Ostéopathie reste masquée (avis du juriste en attente).
+     Les noms doivent correspondre à la table `disciplines` (Supabase). */
+  var DISCIPLINES = ['Aromathérapie', 'Astrologie', 'Breathwork', 'Chamanisme', 'Coaching de vie', 'Coaching mental', 'Coaching sportif', 'EFT', 'Hypnothérapie', 'Iridologie', 'Janzu / Watsu', 'Kinésiologie', 'Massage bien-être', 'Méditation subaquatique', 'Naturopathie', 'Nutrition', 'Phytothérapie', 'PNL', 'Reiki', 'Réflexologie', 'Relaxologie', 'Séance photo révélatrice', 'Sophrologie', 'Sujok', 'Yoga']
+    .sort(function (a, b) { return a.localeCompare(b, 'fr', { sensitivity: 'base' }); });
+
   window.HOL_DATA = {
+    DISCIPLINES: DISCIPLINES,
     PILLARS: PILLARS, DATES: DATES, POOL: POOL, PRATS: PRATS, PLANS: PLANS, PRO_CONVOS: PRO_CONVOS, proNotifs: proNotifs, EXPL_CONVOS: EXPL_CONVOS, EXPL_NOTIFS: EXPL_NOTIFS, NOTIF_ACCENT: NOTIF_ACCENT, DEMO_SESSIONS: DEMO_SESSIONS, DEMO_BOOKINGS: DEMO_BOOKINGS,
     SLOTS: makeSlots(), makeSlots: makeSlots,
     initials: initials, findPrat: findPrat, meta: meta, slug: slug, profile: profile
