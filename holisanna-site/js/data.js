@@ -418,7 +418,7 @@
   /* Liste unique des disciplines (principales ET complémentaires), ordre alphabétique.
      « Autre » n'est proposé qu'en discipline principale. Ostéopathie reste masquée (avis du juriste en attente).
      Les noms doivent correspondre à la table `disciplines` (Supabase). */
-  var DISCIPLINES = ['Aromathérapie', 'Astrologie', 'Breathwork', 'Chamanisme', 'Coaching de vie', 'Coaching mental', 'Coaching sportif', 'EFT', 'Hypnothérapie', 'Iridologie', 'Janzu / Watsu', 'Kinésiologie', 'Massage bien-être', 'Méditation subaquatique', 'Naturopathie', 'Nutrition', 'Phytothérapie', 'PNL', 'Reiki', 'Réflexologie', 'Relaxologie', 'Séance photo révélatrice', 'Sophrologie', 'Sujok', 'Yoga']
+  var DISCIPLINES = ['Aromathérapie', 'Astrologie', 'Breathwork', 'Chamanisme', 'Coaching de vie', 'Coaching mental', 'Coaching sportif', 'EFT', 'Hypnothérapie', 'Iridologie', 'Janzu / Watsu', 'Kinésiologie', 'Massage bien-être', 'Méditation pleine conscience', 'Méditation subaquatique', 'Naturopathie', 'Nutrition', 'Phytothérapie', 'PNL', 'Qi Gong / Tai-chi', 'Reiki', 'Réflexologie', 'Relaxologie', 'Séance photo révélatrice', 'Shiatsu', 'Sonothérapie', 'Sophrologie', 'Sujok', 'Trichothérapie (coupe énergétique)', 'Yoga']
     .sort(function (a, b) { return a.localeCompare(b, 'fr', { sensitivity: 'base' }); });
 
   window.HOL_DATA = {
