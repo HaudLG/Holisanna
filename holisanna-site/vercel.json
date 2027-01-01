@@ -1,5 +1,8 @@
 {
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+    {
+      "source": "/(espace.*|pro-.*|onboarding|reservation|connexion|inscription.*|mot-de-passe-oublie|nouveau-mot-de-passe|cocktail|emails|erreur|404)(\\.html)?",
+      "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ]
+    }
   ]
 }

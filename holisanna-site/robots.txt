@@ -1,3 +1,15 @@
 User-agent: *
-Disallow: /
-# TESTS : à retirer au lancement public
+Allow: /
+Disallow: /espace
+Disallow: /pro-
+Disallow: /onboarding
+Disallow: /reservation
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /mot-de-passe-oublie
+Disallow: /nouveau-mot-de-passe
+Disallow: /cocktail
+Disallow: /emails
+Disallow: /erreur
+
+Sitemap: https://www.holisanna.fr/sitemap.xml
