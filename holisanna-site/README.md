@@ -48,8 +48,7 @@ Choix retenu (design system) : **Corps = olive, Âme = or, Esprit = rose**. Pour
 - Photos des praticiens : l'envoi n'est pas encore branché (« Photo à venir »).
 - Les chiffres affichés (1 400+ praticiens, 4,9, 412 vues…) sont ceux du prototype.
 
-## Avant le lancement public : retirer le « ne pas référencer »
-Pendant les tests, le site demande aux moteurs de recherche de ne pas l'indexer. Au lancement, retirer :
-1. `<meta name="robots" content="noindex, nofollow">` dans chaque page HTML (rechercher « TESTS : à retirer »),
-2. `robots.txt` (ou le remplacer par une version qui autorise l'indexation),
-3. l'en-tête `X-Robots-Tag` dans `vercel.json`.
+## Référencement (ouvert le 1er janvier 2027)
+Le « ne pas référencer » des tests a été retiré des pages publiques (accueil, recherche, fiche praticien, devenir praticien, philosophie, histoire, FAQ, charte, contact, pages légales).
+Restent en `noindex` (meta + `X-Robots-Tag` dans `vercel.json` + `robots.txt`) : espaces connectés (`espace*`, `pro-*`, `onboarding`, `reservation`, `cocktail`), connexion/inscriptions, mots de passe, `emails`, `erreur`, `404`.
+`sitemap.xml` liste les pages publiques (adresses en `https://www.holisanna.fr/`). Pour ajouter une page publique : la mettre dans `sitemap.xml` et ne pas la mettre dans `robots.txt`.

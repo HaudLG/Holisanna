@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.holisanna.fr/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.holisanna.fr/recherche.html</loc><priority>0.9</priority></url>
+  <url><loc>https://www.holisanna.fr/devenir.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.holisanna.fr/philosophie.html</loc><priority>0.7</priority></url>
+  <url><loc>https://www.holisanna.fr/histoire.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.holisanna.fr/faq.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.holisanna.fr/charte.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.holisanna.fr/contact.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.holisanna.fr/mentions.html</loc><priority>0.3</priority></url>
+  <url><loc>https://www.holisanna.fr/cgu.html</loc><priority>0.3</priority></url>
+  <url><loc>https://www.holisanna.fr/cgv.html</loc><priority>0.3</priority></url>
+  <url><loc>https://www.holisanna.fr/confidentialite.html</loc><priority>0.3</priority></url>
+</urlset>
