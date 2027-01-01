@@ -1,6 +1,6 @@
 /* Holisanna — connexion, inscriptions, mot de passe oublié, questionnaire de départ.
    Une seule feuille de script : chaque page déclare son nom dans <body data-page="…">.
-   Authentification réelle : Supabase Auth (e-mail + mot de passe). Google et Apple : à venir (boutons encore simulés). */
+   Authentification réelle : Supabase Auth (e-mail + mot de passe, et Google pour les explorateurs). Apple : à venir (bouton encore simulé). */
 (function () {
   'use strict';
   var D = window.HOL_DATA, P = D.PILLARS;
@@ -64,10 +64,25 @@
     }).catch(function (e) { busy(form, false); HOL.toast(errMsg(e)); });
   }
 
-  /* ----- Boutons Google / Apple (simulation) ----- */
+  /* ----- Boutons Google (réel, explorateurs) / Apple (à venir) ----- */
   function initSocial() {
     document.querySelectorAll('[data-social]').forEach(function (b) {
-      b.addEventListener('click', function () { HOL.toast('Connexion ' + b.dataset.social + ' bientôt disponible. En attendant, utilisez votre e-mail.'); });
+      b.addEventListener('click', function () {
+        if (b.dataset.social !== 'Google') { HOL.toast('Connexion Apple bientôt disponible. En attendant, utilisez votre e-mail.'); return; }
+        if (page === 'inscription-praticien') { HOL.toast('Pour les praticien·ne·s, l’inscription se fait par e-mail : la charte et les informations professionnelles sont à renseigner.'); return; }
+        var c = sb();
+        if (!c) { HOL.toast('Service momentanément indisponible. Réessayez plus tard.'); return; }
+        /* Inscription explorateur : les CGU doivent être acceptées avant de quitter le site */
+        if (page === 'inscription-explorateur') {
+          var cgu = $('acc-cgu');
+          if (!cgu || !cgu.checked) { HOL.toast('Cochez d’abord la case d’acceptation des CGU et de la politique de confidentialité.'); return; }
+          try { sessionStorage.setItem('hol_cgu_ok', '1'); } catch (e) { /* stockage indisponible : l'écran d'acceptation s'affichera au retour */ }
+        }
+        b.disabled = true;
+        c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/connexion.html?google=1' } }).then(function (r) {
+          if (r.error) { b.disabled = false; HOL.toast(errMsg(r.error)); }
+        }).catch(function (err) { b.disabled = false; HOL.toast(errMsg(err)); });
+      });
     });
   }
 
@@ -114,8 +129,69 @@
     if (input2) input2.addEventListener('input', match);
   }
 
+  /* Après une connexion réussie (mot de passe ou Google) : on envoie chacun vers son espace */
+  function enterSpace(c, info, userId, restored) {
+    var BACK = 'Votre demande de suppression est annulée. Bon retour parmi nous.';
+    var next = nextUrl();
+    if (info.role === 'praticien') return go(next || 'espace-praticien.html', restored ? BACK : 'Bon retour. Votre semaine vous attend.');
+    /* Premier passage d'un explorateur : on lui propose le questionnaire de départ */
+    return c.from('profils_explorateur').select('piliers_prefs').eq('utilisateur_id', userId).maybeSingle().then(function (q) {
+      var first = q.data && q.data.piliers_prefs === null;
+      go(first ? 'onboarding.html' : (next || 'espace.html'), first ? 'Bienvenue. Trois questions pour amorcer votre cocktail.' : restored ? BACK : 'Bon retour. Votre cocktail bien-être vous attend.');
+    });
+  }
+
+  /* Retour de Google : session créée, on vérifie l'acceptation des CGU (nouveau compte) puis on entre */
+  function googleReturn() {
+    var c = sb();
+    function fail(msg) { HOL.toast(msg || 'Connexion Google impossible. Réessayez ou utilisez votre e-mail.'); }
+    if (!c) { fail('Service momentanément indisponible. Réessayez plus tard.'); return; }
+    c.auth.getSession().then(function (r) {
+      var ses = r.data && r.data.session;
+      if (!ses) { fail(); return; }
+      var uid = ses.user.id, restored = false;
+      return HOL.account.cancelDelete().then(function (was) { restored = was; return HOL.Session.refresh(); }).then(function (info) {
+        if (!info.loggedIn) { fail(); return; }
+        function proceed() { HOL.Session.login(info); return enterSpace(c, info, uid, restored); }
+        return c.from('utilisateurs').select('cgu_acceptees_le').eq('id', uid).maybeSingle().then(function (q) {
+          if (q.data && q.data.cgu_acceptees_le) return proceed();
+          var ok = false;
+          try { ok = sessionStorage.getItem('hol_cgu_ok') === '1'; sessionStorage.removeItem('hol_cgu_ok'); } catch (e) { ok = false; }
+          if (ok) return c.rpc('accepter_cgu').then(proceed);
+          return askCgu(c, proceed);
+        });
+      });
+    }).catch(function () { fail(); });
+  }
+  /* Nouveau compte Google arrivé par la page de connexion : il doit accepter les CGU avant d'entrer */
+  function askCgu(c, proceed) {
+    document.querySelectorAll('.auth-box > h1, .auth-box > .auth-sub, .auth-box > .social-list, .auth-box > .divider, .auth-box > form, .auth-box .fine, .auth-box > .auth-back').forEach(function (el) { el.style.display = 'none'; });
+    var box = document.createElement('div');
+    box.innerHTML = '<h2 class="auth-title">Une dernière étape</h2>' +
+      '<p class="auth-sub" style="font-size:14px;line-height:1.7;margin-bottom:18px">Votre compte Holisanna vient d’être créé avec Google. Pour continuer, acceptez nos conditions.</p>' +
+      '<label class="accept"><input type="checkbox" id="g-cgu"><span>J’ai lu et j’accepte les <a href="cgu.html" target="_blank" rel="noopener">CGU</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>' +
+      '<button class="btn btn-primary btn-lg" type="button" id="g-go" style="display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;margin-top:20px">Continuer →</button>' +
+      '<p style="margin-top:16px;text-align:center"><a href="#" id="g-out" class="auth-sub">Annuler et me déconnecter</a></p>';
+    document.querySelector('.auth-box').appendChild(box);
+    window.scrollTo(0, 0);
+    document.getElementById('g-go').addEventListener('click', function () {
+      var go_ = this;
+      if (!document.getElementById('g-cgu').checked) { HOL.toast('Cochez la case pour continuer.'); return; }
+      go_.disabled = true;
+      c.rpc('accepter_cgu').then(function (r) {
+        if (r.error) { go_.disabled = false; HOL.toast('Une erreur est survenue. Réessayez dans un instant.'); return; }
+        proceed();
+      });
+    });
+    document.getElementById('g-out').addEventListener('click', function (e) {
+      e.preventDefault();
+      HOL.Session.logout().then(function () { location.href = 'connexion.html'; });
+    });
+  }
+
   /* ===== Connexion ===== */
   function pageConnexion() {
+    if (params.get('google')) { googleReturn(); return; }
     if (params.get('confirme')) HOL.toast('Adresse confirmée. Vous pouvez vous connecter.');
     var wanted = params.get('role'), sub = document.querySelector('.auth-sub');
     if (sub && wanted === 'explorateur') sub.textContent = 'Cet espace est réservé aux comptes explorateur·rice. Connectez-vous avec un compte explorateur·rice.';
@@ -130,13 +206,7 @@
         return HOL.account.cancelDelete().then(function (was) { restored = was; return HOL.Session.refresh(); }).then(function (info) {
           if (!info.loggedIn) { busy(form, false); HOL.toast('Connexion impossible. Réessayez.'); return; }
           HOL.Session.login(info);
-          var next = nextUrl();
-          if (info.role === 'praticien') return go(next || 'espace-praticien.html', restored ? BACK : 'Bon retour. Votre semaine vous attend.');
-          /* Premier passage d'un explorateur : on lui propose le questionnaire de départ */
-          return c.from('profils_explorateur').select('piliers_prefs').eq('utilisateur_id', r.data.user.id).maybeSingle().then(function (q) {
-            var first = q.data && q.data.piliers_prefs === null;
-            go(first ? 'onboarding.html' : (next || 'espace.html'), first ? 'Bienvenue. Trois questions pour amorcer votre cocktail.' : restored ? BACK : 'Bon retour. Votre cocktail bien-être vous attend.');
-          });
+          return enterSpace(c, info, r.data.user.id, restored);
         });
       }).catch(function (err) { busy(form, false); HOL.toast(errMsg(err)); });
     });
